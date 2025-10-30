@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registro de Caramelitos</title>
+</head>
+<body>
+    <h1>Registro de Caramelos por Día</h1>
+
+    <script>
+       
+        let dias = [];
+        let continuar = "si";
+
+        
+        while (continuar === "si") {
+            let cantidad = parseInt(prompt("¿Cuántos caramelos comiste hoy?")) || 0;
+            dias.push(cantidad);
+            continuar = prompt("¿Deseas registrar otro día? (si/no)").toLowerCase();
+        }
+
+        
+        let total = 0;
+
+        for (let i = 0; i < dias.length; i++) {
+            document.write("Día " + (i + 1) + ": " + dias[i] + " caramelos<br>");
+            total += dias[i];
+        }
+
+       
+        let promedio = total / dias.length;
+
+        
+        document.write("<br>Total de caramelos: " + total + "<br>");
+        document.write("Promedio diario: " + promedio.toFixed(2) + " caramelos");
+    </script>
+</body>
+</html>
